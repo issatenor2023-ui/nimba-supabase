@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimba Supabase — Ajouter Supabase à mon HTML</title>
+<style>
+:root{color-scheme:dark;--ink:#eef5ff;--muted:#9bb5d8;--primary:#2f80ed;--primary2:#38bdf8;--gold:#38bdf8;--bg:#06142b;--card:#0b2140;--line:#213f6b;--ok:#7df0bf;--okbg:#0d2c2b;--warn:#ffd27a;--warnbg:#33270e;--err:#ff9cae;--errbg:#351621}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#143b6b 0,transparent 36%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}.app{max-width:1000px;margin:0 auto;padding:22px 16px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#07182f,#0d3158);border:1px solid var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 24px rgba(47,128,237,.28)}h1{font-size:25px;margin:0;letter-spacing:-.02em;color:#f7fbff}.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}.pill{font-size:12px;font-weight:700;background:#0a203f;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#9dc4f2;white-space:nowrap}.card{background:linear-gradient(180deg,#0c2344,#0a1e3a);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0;box-shadow:0 12px 34px rgba(0,0,0,.22);position:relative}.step{width:34px;height:34px;border-radius:11px;background:#11325a;color:#7fc0ff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:6px}.card h2{font-size:20px;margin:0 0 4px;color:#f7fbff}.card p{margin:5px 0 14px;color:var(--muted)}label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px}input[type=text],textarea{width:100%;border:1.5px solid #2a4e80;border-radius:14px;padding:13px 14px;font-size:15px;background:#07182f;color:var(--ink);outline:none;font-family:inherit}input[type=text]::placeholder,textarea::placeholder{color:#6f8fb8}input[type=text]:focus,textarea:focus{border-color:var(--primary2);box-shadow:0 0 0 4px rgba(56,189,248,.14)}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.45}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .08s ease,box-shadow .08s ease}.btn:active{transform:translateY(1px)}.primary{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;width:100%;padding:16px 20px;font-size:18px;box-shadow:0 12px 24px rgba(37,99,235,.32)}.primary:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}.secondary{background:#102d52;color:#8ac6ff;border:1px solid #2e5788}.small{padding:9px 12px;font-size:13px}.status{font-size:14px;font-weight:700;padding:9px 12px;border-radius:11px;max-width:100%}.status.ok{color:var(--ok);background:var(--okbg)}.status.warn{color:var(--warn);background:var(--warnbg)}.status.err{color:var(--err);background:var(--errbg)}.status.work{color:#9ac8ff;background:#102e55}.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #3a76be;border-radius:18px;padding:24px 16px;text-align:center;background:#071b34;cursor:pointer}.drop strong{font-size:17px;color:#fff}.drop span{font-size:14px;color:var(--muted);margin-top:5px}.fileinfo{margin-top:10px;padding:10px 13px;border-radius:12px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;display:none}.fileinfo.show{display:block}.check{display:flex;align-items:flex-start;gap:10px;background:#081b35;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:2px 0 14px;font-weight:400}.check input[type=checkbox]{width:20px;height:20px;accent-color:#38bdf8;margin:1px 0 0;flex-shrink:0}.check strong{display:block;color:#fff;font-size:14px}.check small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.fields{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}.fields>div{min-width:0}.fields label{margin-top:0}.readyline{margin-top:11px;padding:9px 12px;border-radius:11px;background:#081b35;border:1px solid var(--line);color:var(--muted);font-size:13px}.readyline b{color:#dcecff}.readyline.ok{background:var(--okbg);border-color:#246357;color:var(--ok)}.readyline.ok b{color:var(--ok)}.readyline.warn{background:var(--warnbg);border-color:#6b5423;color:var(--warn)}.state-chip{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#081b35;color:var(--muted);font-size:13px;line-height:1.4}.state-chip b{color:#dcecff}.state-chip.ok{background:var(--okbg);border-color:#246357;color:var(--ok)}.state-chip.ok b{color:var(--ok)}.check.detected{border-color:#2f7f73;background:#0a292a}.result-checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}.result-checks li{font-size:13px;color:#c5e4d9}.result-checks li:before{content:"✓";display:inline-block;width:18px;color:#8cf0c5;font-weight:900}@media(max-width:620px){.fields{grid-template-columns:1fr}}details{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-weight:800;color:#7fc0ff}details p{margin-bottom:8px}code{background:#143761;color:#b9dbff;padding:2px 6px;border-radius:6px;font-size:90%}pre{white-space:pre-wrap;background:#030b18;color:#e6f0ff;border:1px solid #1e3c63;border-radius:15px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.55;margin:10px 0}.result{display:none;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#0a2829,#0a2143);border:1px solid #2b6579}.result.show{display:block}.result h3{margin:0 0 6px;color:#8cf0c5;font-size:18px}.result p{margin:5px 0;color:#bad5ec;font-size:14px}.result .btn{margin-top:8px;background:linear-gradient(135deg,#1da877,#0ea5e9);color:#fff}.help{border-style:dashed;background:#071a33}.help h2{font-size:18px}.help p{color:var(--muted)}.footer{margin-top:18px;text-align:center;color:#7e9cc2;font-size:13px}.footer strong{color:#cfe3ff}.hidden{display:none!important}@media(max-width:620px){.app{padding:14px 10px 26px}.card{padding:17px;border-radius:20px}.top{align-items:flex-start}.pill{display:none}h1{font-size:22px}.brand p{font-size:13px}.primary{font-size:16px}.row{align-items:stretch}.row .btn{width:100%}.status{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x="7" y="7" width="50" height="14" rx="5" fill="#fff" stroke="#4da3ff" stroke-width="2.4"/><rect x="7" y="25" width="50" height="14" rx="5" fill="#fff" stroke="#4da3ff" stroke-width="2.4"/><rect x="7" y="43" width="50" height="14" rx="5" fill="#fff" stroke="#4da3ff" stroke-width="2.4"/><circle cx="16.5" cy="14" r="2.3" fill="#2f80ed"/><circle cx="16.5" cy="32" r="2.3" fill="#2f80ed"/><circle cx="16.5" cy="50" r="2.3" fill="#2f80ed"/><path d="M42 7L31 21h6l-5 9 15-14h-7l4-9z" fill="#fff" stroke="#2f80ed" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h1>Nimba Supabase</h1><p>Ajoutez Supabase à votre HTML, sans vous compliquer la vie.</p></div></div>
+  <div class="pill">Hors ligne · Android / PC</div>
+</header>
+
+<section class="card">
+  <div class="step">1</div>
+  <h2>Votre Supabase</h2>
+  <p>Collez l’adresse <strong>Project URL</strong> de votre projet — elle finit par <strong>.supabase.co</strong> — et sa clé publique. N’utilisez jamais une clé <strong>sb_secret_</strong> dans un HTML.</p>
+  <div class="fields" style="grid-template-columns:1.5fr 1fr">
+    <div><label for="url">Adresse du projet</label><input id="url" type="text" inputmode="url" placeholder="https://votre-projet.supabase.co" autocomplete="off"></div>
+    <div><label for="table">Table de sauvegarde</label><input id="table" type="text" placeholder="nimba_etat" autocomplete="off"></div>
+  </div>
+  <label for="key">Clé publique (anon ou sb_publishable)</label>
+  <input id="key" type="text" placeholder="sb_publishable_… ou eyJ…" autocomplete="off" spellcheck="false">
+  <div id="readyLine" class="readyline">Renseignez votre projet et choisissez un fichier HTML.</div>
+  <div class="row"><button class="btn secondary" id="testBtn" type="button">Tester la connexion</button><div id="status" class="status"></div></div>
+  <details>
+    <summary>Voir le script SQL à copier (une seule fois)</summary>
+    <p>Dans Supabase : <strong>SQL Editor → New query</strong>, collez ce texte, puis appuyez sur <strong>Run</strong>. Cette petite table est ensuite prête pour toutes vos sauvegardes.</p>
+    <textarea id="rules" readonly spellcheck="false"></textarea>
+    <button class="btn secondary small" id="copyRules" type="button">Copier le script SQL</button>
+  </details>
+</section>
+
+<section class="card">
+  <div class="step">2</div>
+  <h2>Votre fichier HTML</h2>
+  <p>Choisissez le fichier à relier. Votre code existant reste intact : un petit bloc Supabase est ajouté à la fin.</p>
+  <label class="drop" id="drop" for="file">
+    <strong>Appuyez pour choisir un fichier HTML</strong>
+    <span>ou glissez-déposez votre fichier ici</span>
+    <input id="file" type="file" accept=".html,.htm,text/html,text/plain" hidden>
+  </label>
+  <div class="fileinfo" id="fileInfo"></div>
+  <div id="saveState" class="state-chip">Choisissez un fichier : l’outil repère automatiquement la fonction <code>save()</code>.</div>
+  <details>
+    <summary>Ou coller votre code HTML</summary>
+    <textarea id="code" placeholder="Collez ici votre code HTML..." spellcheck="false"></textarea>
+  </details>
+</section>
+
+<section class="card">
+  <div class="step">3</div>
+  <h2>Lier et télécharger</h2>
+  <p>Un clic ajoute le connecteur <code>SupabaseLink</code>, intègre <code>save()</code> s’il existe et télécharge votre HTML prêt à l’emploi.</p>
+  <label class="check" id="saveOption" for="syncSaveMode"><input id="syncSaveMode" type="checkbox"><span><strong>Synchroniser la fonction save()</strong><small id="saveHint">L’option se coche automatiquement dès qu’une fonction save() est reconnue.</small></span></label>
+  <button class="btn primary" id="linkBtn" type="button">Lier et télécharger mon HTML</button>
+  <div class="result" id="result">
+    <h3>Votre HTML est prêt</h3>
+    <p id="resultLine"></p>
+    <p id="resultApi"></p>
+    <ul class="result-checks" id="resultChecks"></ul>
+    <button class="btn" id="downloadAgain" type="button">Télécharger encore le HTML lié</button>
+  </div>
+</section>
+
+<section class="card help">
+  <h2>Comment utiliser votre HTML lié</h2>
+  <p>Le fichier téléchargé contient maintenant <code>SupabaseLink</code>. La clé utilisée est uniquement la clé publique de votre projet.</p>
+  <pre>// Enregistrer des données
+SupabaseLink.ecrire({nom:"Mamadou Diallo", ville:"Kaloum"});
+
+// Lire les données
+SupabaseLink.lire().then(function(data){ console.log(data); });
+
+// Recharger les données depuis Supabase
+actualiserSupabase();</pre>
+  <p><strong>Synchronisation de <code>save()</code> :</strong> elle est détectée et activée automatiquement. L’outil ajoute Supabase dans <code>save()</code>, recharge les données au démarrage et conserve les tableaux JSON sans les transformer.</p>
+  <p>Le script SQL crée la table choisie et autorise seulement la clé publique à lire, insérer et modifier cette table. Elle ne donne accès à aucune autre table.</p>
+</section>
+
+<div class="footer"><strong>Idrissdev 2027 · Editbyidriss2027</strong><br>Votre HTML · votre projet Supabase · une seule sauvegarde simple.</div>
+</div>
+
+<script type="text/plain" id="connector-template">
+(function(){
+  'use strict';
+  var CONFIG={url:"__SUPABASE_URL__",key:"__SUPABASE_KEY__",table:"__SUPABASE_TABLE__"};
+  var BASE=String(CONFIG.url||"").replace(/\/+$/,"");
+  var CLE=String(CONFIG.key||"");
+  var TABLE=String(CONFIG.table||"nimba_etat");
+  var ROW="etat";
+  function entetes(extra){var h={apikey:CLE,Authorization:"Bearer "+CLE,Accept:"application/json"};if(extra)for(var k in extra)h[k]=extra[k];return h;}
+  function requete(methode,url,corps,extra){
+    var options={method:methode,cache:"no-store",headers:entetes(extra)};
+    if(corps!==undefined){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(corps);}
+    return fetch(url,options).then(function(reponse){
+      return reponse.text().then(function(texte){
+        var donnees=null;try{donnees=texte?JSON.parse(texte):null;}catch(e){donnees=texte;}
+        if(!reponse.ok){var message=(donnees&&(donnees.message||donnees.error_description||donnees.error))||("Erreur Supabase "+reponse.status);var err=new Error(message);err.status=reponse.status;err.details=donnees;throw err;}
+        return donnees;
+      });
+    });
+  }
+  function url(qs){return BASE+"/rest/v1/"+encodeURIComponent(TABLE)+qs;}
+  var API={};
+  API.config={url:BASE,table:TABLE,row:ROW};
+  API.lire=function(){
+    return requete("GET",url("?id=eq."+encodeURIComponent(ROW)+"&select=data"),undefined,{}).then(function(r){return Array.isArray(r)&&r.length?r[0].data:null;});
+  };
+  API.ecrire=function(valeur){
+    return requete("POST",url("?on_conflict=id"),[{id:ROW,data:valeur,updated_at:new Date().toISOString()}],{"Prefer":"resolution=merge-duplicates,return=minimal"}).then(function(){return true;});
+  };
+  API.tester=function(){return requete("GET",url("?select=id&limit=1"),undefined,{});};
+  window.SupabaseLink=API;
+})();
+</script>
+
+<script type="text/plain" id="save-sync-template">
+(function(){
+  if(!window.SupabaseLink)return;
+  function appliquer(remote){
+    if(!remote||typeof remote!=='object'||Array.isArray(remote))return false;
+    try{
+      if(typeof defaultState==='function' && remote.company && typeof remote.company==='object'){
+        var d=defaultState();
+        S={...d,...remote,company:{...d.company,...(remote.company||{})},meta:{...d.meta,...(remote.meta||{})}};
+      }else{
+        S=remote;
+      }
+      if(typeof KEY!=='undefined'){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+      if(typeof render==='function')render();
+      return true;
+    }catch(e){console.error('Application Supabase :',e);return false;}
+  }
+  window.actualiserSupabase=function(){
+    if(typeof toast==='function')toast('Actualisation depuis Supabase…');
+    return SupabaseLink.lire().then(function(remote){
+      if(appliquer(remote)){
+        if(typeof toast==='function')toast('Données actualisées depuis Supabase');
+        return true;
+      }
+      if(typeof toast==='function')toast('Aucune donnée Supabase à actualiser');
+      return false;
+    }).catch(function(e){console.error('Actualisation Supabase :',e);if(typeof toast==='function')toast('Impossible de joindre Supabase');return false;});
+  };
+  SupabaseLink.lire().then(function(remote){
+    if(appliquer(remote)){
+      if(typeof toast==='function')toast('Données chargées depuis Supabase');
+    }else if(typeof S!=='undefined' && typeof defaultState==='function' && JSON.stringify(S)!==JSON.stringify(defaultState())){
+      SupabaseLink.ecrire(S).catch(function(e){console.error('Supabase :',e);});
+    }
+  }).catch(function(e){console.error('Chargement Supabase :',e);});
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var urlInput=$('url'),keyInput=$('key'),tableInput=$('table'),codeInput=$('code'),fileInput=$('file'),fileInfo=$('fileInfo'),statusEl=$('status'),rulesEl=$('rules'),syncSaveMode=$('syncSaveMode'),saveState=$('saveState'),saveOption=$('saveOption'),saveHint=$('saveHint'),readyLine=$('readyLine');
+  var result=$('result'),resultLine=$('resultLine'),resultApi=$('resultApi'),linkBtn=$('linkBtn'),downloadAgain=$('downloadAgain'),resultChecks=$('resultChecks');
+  var dernierHtml='',dernierNom='html_lie_supabase.html',fichierNom='';
+  function statut(texte,type){statusEl.textContent=texte||'';statusEl.className='status'+(type?' '+type:'');}
+  function jstring(v){return JSON.stringify(String(v)).replace(/</g,'\\u003c');}
+  function nettoyerTable(v){var t=String(v||'').trim().toLowerCase();if(!t)return '';t=t.replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'');if(!/^[a-z_][a-z0-9_]*$/.test(t))return '';return t;}
+  function lireUrl(v){
+    v=String(v||'').trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;
+    v=v.replace(/\/rest\/v1(?:\/.*)?\/?$/i,'').replace(/\/+$/,'');
+    var m=v.match(/^https:\/\/([a-z0-9-]+)\.supabase\.co$/i);if(!m)return null;
+    return {base:'https://'+m[1].toLowerCase()+'.supabase.co'};
+  }
+  function decoderBase64Url(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),out='';try{out=decodeURIComponent(escape(b));}catch(e){out=b;}return out;}
+  function verifierCle(v){
+    v=String(v||'').trim();if(!v)return {ok:false,msg:'Entrez la clé publique du projet.'};
+    if(/^sb_secret_/i.test(v)||/^sb_service/i.test(v))return {ok:false,msg:'Clé secrète refusée. Utilisez uniquement la clé publique sb_publishable_ ou anon.'};
+    if(v.split('.').length===3){try{var p=JSON.parse(decoderBase64Url(v.split('.')[1]));if(p&&p.role&&p.role!=='anon')return {ok:false,msg:'Cette clé n’est pas une clé publique anon.'};}catch(e){}}
+    if(!/^sb_publishable_[A-Za-z0-9._-]+$/.test(v)&&v.split('.').length!==3)return {ok:false,msg:'Clé publique invalide. Copiez-la dans Project Settings → API Keys.'};
+    return {ok:true,key:v};
+  }
+  function sqlPour(table){
+    var t=nettoyerTable(table)||'nimba_etat';
+    return '-- Script Nimba Supabase — à exécuter une seule fois\n'+
+      'create table if not exists public.'+t+' (\n  id text primary key,\n  data jsonb not null,\n  updated_at timestamptz not null default now()\n);\n'+
+      'alter table public.'+t+' enable row level security;\n'+
+      'drop policy if exists "nimba_acces_public" on public.'+t+';\n'+
+      'create policy "nimba_acces_public" on public.'+t+'\n  for all to anon using (true) with check (true);\n'+
+      'grant usage on schema public to anon;\n'+
+      'grant select, insert, update on public.'+t+' to anon;';
+  }
+  function majRegle(){rulesEl.value=sqlPour(tableInput.value||'nimba_etat');try{localStorage.setItem('lieur_supabase_table',tableInput.value||'');}catch(e){}}
+  function testerConnexion(){
+    var lu=lireUrl(urlInput.value);if(!lu){statut('Entrez une adresse Supabase valide, par exemple https://votre-projet.supabase.co','err');return;}
+    var ck=verifierCle(keyInput.value);if(!ck.ok){statut(ck.msg,'err');return;}
+    var table=nettoyerTable(tableInput.value);if(!table){statut('Entrez un nom de table valide (minuscules, chiffres et underscore).','err');return;}
+    statut('Test en cours…','work');
+    var ctrl=null,timer=null;try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort();},10000);}catch(e){}
+    fetch(lu.base+'/rest/v1/'+encodeURIComponent(table)+'?select=id&limit=1',{cache:'no-store',headers:{apikey:ck.key,Authorization:'Bearer '+ck.key,Accept:'application/json'},signal:ctrl?ctrl.signal:undefined}).then(function(r){
+      if(timer)clearTimeout(timer);
+      return r.text().then(function(txt){
+        if(r.ok){statut('Connexion réussie : la table « '+table+' » répond.','ok');}
+        else if(r.status===401||r.status===403){statut('Connexion refusée : vérifiez la clé publique et les droits de la table.','err');}
+        else if(r.status===404||/PGRST205|does not exist|schema cache/i.test(txt)){statut('Table « '+table+' » introuvable : copiez le script SQL ci-dessous dans Supabase → SQL Editor, puis réessayez.','warn');}
+        else{statut('Réponse Supabase ('+r.status+'). Vérifiez l’adresse, la clé et le nom de la table.','err');}
+      });
+    }).catch(function(e){if(timer)clearTimeout(timer);statut('Impossible de joindre Supabase. Vérifiez Internet, l’adresse et la clé publique.','err');});
+  }
+  function construireScript(base,key,table){
+    var tpl=document.getElementById('connector-template').textContent.trim();
+    tpl=tpl.replace(/__SUPABASE_URL__/g,jstring(base).slice(1,-1)).replace(/__SUPABASE_KEY__/g,jstring(key).slice(1,-1)).replace(/__SUPABASE_TABLE__/g,jstring(table).slice(1,-1));
+    return '<script id="idrissdev-supabase-link" data-version="1.0">\n'+tpl+'\n<\/script>';
+  }
+  function estSaveSynchronisable(html){return html.indexOf('function save(){')>=0 && html.indexOf('localStorage.setItem(KEY,JSON.stringify(S))')>=0 && html.indexOf('Stockage plein')>=0;}
+  function construireScriptSave(){var tpl=document.getElementById('save-sync-template').textContent.trim();return '<script id="idrissdev-supabase-save-sync">\n'+tpl+'\n<\/script>';}
+  function patchSaveSupabase(html){
+    var start=html.indexOf('function save(){');if(start<0)return {html:html,ok:false,deja:false};
+    var fin=html.indexOf('function uid(){',start);if(fin<0)return {html:html,ok:false,deja:false};
+    var old=html.slice(start,fin);
+    if(old.indexOf('SupabaseLink.ecrire(S)')>=0)return {html:html,ok:true,deja:true};
+    if(old.indexOf('localStorage.setItem(KEY,JSON.stringify(S))')<0||old.indexOf('Stockage plein')<0)return {html:html,ok:false,deja:false};
+    var fb='';
+    if(old.indexOf('window.FirebaseLink')>=0)fb='    if(window.FirebaseLink){\n      FirebaseLink.ecrire("etat",S).catch(function(e){console.error("Firebase :",e);});\n    }\n';
+    var fn='function save(){\n  try{\n    localStorage.setItem(KEY,JSON.stringify(S));\n'+fb+'    if(window.SupabaseLink){\n      SupabaseLink.ecrire(S).catch(function(e){console.error("Supabase :",e);});\n    }\n  }catch(e){\n    toast(\'Stockage plein : réduisez le logo.\');\n  }\n}\n';
+    return {html:html.slice(0,start)+fn+html.slice(fin),ok:true,deja:false};
+  }
+  function detecterConfigSupabase(html){
+    if(!html)return false;var change=false;
+    var m=html.match(/var\s+CONFIG\s*=\s*\{url:"([^"]+)",key:"([^"]*)",table:"([^"]*)"\}/);
+    if(m){
+      if(!urlInput.value.trim()&&m[1]){urlInput.value=m[1];change=true;}
+      if(!keyInput.value.trim()&&m[2]){keyInput.value=m[2];change=true;}
+      if(!tableInput.value.trim()&&m[3]){tableInput.value=m[3];change=true;}
+    }
+    if(change){majRegle();try{localStorage.setItem('lieur_supabase_url',urlInput.value||'');localStorage.setItem('lieur_supabase_key',keyInput.value||'');}catch(e){}}
+    return change;
+  }
+  function majPret(){
+    if(!readyLine)return;
+    var lu=lireUrl(urlInput.value),ck=verifierCle(keyInput.value),table=nettoyerTable(tableInput.value),pret=!!lu&&ck.ok&&!!table&&!!codeInput.value.trim();
+    if(pret){readyLine.innerHTML='<b>Tout est prêt :</b> cliquez sur « Lier et télécharger mon HTML ».';readyLine.className='readyline ok';}
+    else if(urlInput.value.trim()&&!lu){readyLine.textContent='Vérifiez l’adresse Supabase : elle doit finir par .supabase.co';readyLine.className='readyline warn';}
+    else if(keyInput.value.trim()&&!ck.ok){readyLine.textContent=ck.msg;readyLine.className='readyline warn';}
+    else if(tableInput.value.trim()&&!table){readyLine.textContent='Nom de table invalide : utilisez lettres minuscules, chiffres et underscore.';readyLine.className='readyline warn';}
+    else{readyLine.textContent='Renseignez votre projet et choisissez un fichier HTML.';readyLine.className='readyline';}
+  }
+  function majEtatSave(){
+    var html=codeInput.value||'',detecte=estSaveSynchronisable(html),deja=detecte&&html.indexOf('SupabaseLink.ecrire(S)')>=0;
+    if(detecte){syncSaveMode.checked=true;if(saveOption)saveOption.classList.add('detected');if(saveState){saveState.className='state-chip ok';saveState.innerHTML='<b>Fonction save() détectée</b> — synchronisation Supabase automatique prête.';}if(saveHint)saveHint.textContent=deja?'Cette version est déjà synchronisée : l’outil la mettra à jour sans doublon.':'Supabase sera ajouté dans save() et les données seront rechargées au démarrage.';}
+    else if(html.trim()){syncSaveMode.checked=false;if(saveOption)saveOption.classList.remove('detected');if(saveState){saveState.className='state-chip';saveState.innerHTML='<b>Aucune fonction save() détectée</b> — le connecteur Supabase général sera ajouté.';}if(saveHint)saveHint.textContent='Aucune synchronisation automatique ne sera ajoutée.';}
+    else{syncSaveMode.checked=false;if(saveOption)saveOption.classList.remove('detected');if(saveState){saveState.className='state-chip';saveState.innerHTML='<b>Détection automatique</b> — choisissez un HTML pour repérer la fonction <code>save()</code>.';}if(saveHint)saveHint.textContent='L’option se coche automatiquement dès qu’une fonction save() est reconnue.';}
+  }
+  function majInterface(){majEtatSave();majPret();}
+  function chargerFichier(f){
+    if(!f)return;var lecteur=new FileReader();
+    lecteur.onload=function(){codeInput.value=String(lecteur.result||'');fichierNom=f.name.replace(/\.[^.]+$/,'');fileInfo.textContent='Fichier chargé : '+f.name;fileInfo.className='fileinfo show';detecterConfigSupabase(codeInput.value);majInterface();};
+    lecteur.onerror=function(){statut('Impossible de lire ce fichier HTML.','err');};
+    lecteur.readAsText(f,'UTF-8');
+  }
+  function telecharger(contenu,nom){
+    if(window.Android&&typeof window.Android.enregistrerTexte==='function'){
+      try{var r=window.Android.enregistrerTexte(nom,'text/html',contenu);if(r&&String(r).indexOf('OK')===0){statut('Fichier enregistré dans Téléchargements : '+nom,'ok');return;}}catch(e){}
+    }
+    var blob=new Blob([contenu],{type:'text/html;charset=utf-8'});var lien=document.createElement('a');var adresse=URL.createObjectURL(blob);
+    lien.href=adresse;lien.download=nom;document.body.appendChild(lien);lien.click();setTimeout(function(){URL.revokeObjectURL(adresse);lien.remove();},1200);
+  }
+  function lier(){
+    var html=codeInput.value;if(!html||!html.trim()){statut('Choisissez d’abord un fichier HTML ou collez votre code.','err');return;}
+    var lu=lireUrl(urlInput.value);if(!lu){statut('Entrez une adresse Supabase valide à l’étape 1.','err');return;}
+    var ck=verifierCle(keyInput.value);if(!ck.ok){statut(ck.msg,'err');return;}
+    var table=nettoyerTable(tableInput.value);if(!table){statut('Entrez un nom de table valide (minuscules, chiffres et underscore).','err');return;}
+    var syncSaveDemande=syncSaveMode.checked,syncSaveOk=true,syncSaveDeja=false;
+    var syncModele=/(?:\r?\n)?<script\b[^>]*id=["'][^"']*supabase[^"']*sync["'][^>]*>[\s\S]*?<\/script>/i;
+    if(syncModele.test(html)){html=html.replace(syncModele,'');}
+    if(syncSaveDemande){var patched=patchSaveSupabase(html);html=patched.html;syncSaveOk=patched.ok;syncSaveDeja=patched.deja;}
+    var bloc=construireScript(lu.base,ck.key,table);
+    if(syncSaveDemande&&syncSaveOk)bloc+='\n'+construireScriptSave();
+    var modele=/<script\b[^>]*id=["']idrissdev-supabase-link["'][^>]*>[\s\S]*?<\/script>/i;var action='ajouté à la fin du fichier';
+    if(modele.test(html)){html=html.replace(modele,function(){return bloc;});action='mis à jour dans le fichier';}
+    else if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,function(m){return bloc+'\n'+m;});action='ajouté juste avant la fin de la page';}
+    else if(/<\/html>/i.test(html)){html=html.replace(/<\/html>/i,function(m){return bloc+'\n'+m;});action='ajouté juste avant la fin du HTML';}
+    else{html+='\n'+bloc;}
+    dernierHtml=html;dernierNom=(fichierNom||'mon_html')+'_supabase.html';
+    var finMessage='';
+    if(syncSaveDemande)finMessage=syncSaveOk?(syncSaveDeja?' Synchronisation de save() déjà intégrée.':' Synchronisation de save() activée : sauvegarde et chargement Supabase ajoutés.'):' Synchronisation de save() : fonction save() non reconnue.';
+    resultLine.textContent='Fichier prêt : '+dernierNom+' — connecteur '+action+'.'+finMessage;
+    resultApi.textContent='URL : '+lu.base+' · Table : '+table+' · Clé publique : '+ck.key.slice(0,16)+'…';
+    var checks=['Connecteur SupabaseLink ajouté'];if(syncSaveDemande&&syncSaveOk){checks.push('Fonction save() synchronisée avec Supabase');checks.push('Rechargement automatique des données activé');checks.push('Protection contre les doublons active');}else if(syncSaveDemande&&!syncSaveOk){checks.push('Fonction save() non reconnue : connecteur général seulement');}else{checks.push('Synchronisation de save() non demandée');}if(resultChecks)resultChecks.innerHTML=checks.map(function(t){return '<li>'+t+'</li>';}).join('');
+    result.className='result show';
+    if(syncSaveDemande&&!syncSaveOk)statut('HTML lié, mais la fonction save() à synchroniser est introuvable : seul le connecteur général a été ajouté.','warn');
+    else if(syncSaveDemande)statut('HTML lié avec succès. Synchronisation de save() intégrée. Le téléchargement démarre.','ok');
+    else statut('HTML lié avec succès. Le téléchargement démarre.','ok');
+    telecharger(html,dernierNom);
+  }
+  urlInput.addEventListener('input',function(){try{localStorage.setItem('lieur_supabase_url',urlInput.value||'');}catch(e){}majPret();});
+  keyInput.addEventListener('input',function(){try{localStorage.setItem('lieur_supabase_key',keyInput.value||'');}catch(e){}majPret();});
+  tableInput.addEventListener('input',function(){majRegle();majPret();});
+  $('testBtn').addEventListener('click',testerConnexion);
+  linkBtn.addEventListener('click',lier);
+  downloadAgain.addEventListener('click',function(){if(dernierHtml)telecharger(dernierHtml,dernierNom);});
+  fileInput.addEventListener('change',function(){chargerFichier(fileInput.files&&fileInput.files[0]);});
+  codeInput.addEventListener('input',function(){detecterConfigSupabase(codeInput.value);majInterface();});
+  ['dragenter','dragover'].forEach(function(nom){$('drop').addEventListener(nom,function(e){e.preventDefault();$('drop').style.borderColor='#38bdf8';});});
+  ['dragleave','drop'].forEach(function(nom){$('drop').addEventListener(nom,function(e){e.preventDefault();$('drop').style.borderColor='';});});
+  $('drop').addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])chargerFichier(e.dataTransfer.files[0]);});
+  $('copyRules').addEventListener('click',function(){rulesEl.select();try{document.execCommand('copy');statut('Script SQL copié. Collez-le dans Supabase → SQL Editor → Run.','ok');}catch(e){statut('Sélectionnez le texte du script et copiez-le.','warn');}});
+  try{var ancienneUrl=localStorage.getItem('lieur_supabase_url');if(ancienneUrl)urlInput.value=ancienneUrl;var ancienneCle=localStorage.getItem('lieur_supabase_key');if(ancienneCle)keyInput.value=ancienneCle;var ancienneTable=localStorage.getItem('lieur_supabase_table');if(ancienneTable)tableInput.value=ancienneTable;}catch(e){}
+  if(!urlInput.value)urlInput.value='';
+  if(!tableInput.value)tableInput.value='nimba_etat';
+  majRegle();majInterface();
+})();
+</script>
+</body>
+</html>
